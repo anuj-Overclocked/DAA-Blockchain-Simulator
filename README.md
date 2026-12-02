@@ -1,4 +1,7 @@
 👥 Team Member Breakdown & Code Guide
+
+
+
 👤 Member 1: Unit 1 (Complexity) & Core Hashing
 Algorithm: Custom Hash & Asymptotic Analysis
 
