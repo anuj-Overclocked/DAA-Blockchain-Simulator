@@ -46,7 +46,7 @@ struct Transaction {
 
 
 /* ============================================================================
-   👤 MEMBER 1 START: UNIT-I (ASYMPTOTIC COMPLEXITY & CUSTOM HASHING)
+   MEMBER 1 START: UNIT-I (ASYMPTOTIC COMPLEXITY & CUSTOM HASHING)
    ----------------------------------------------------------------------------
    Syllabus Topic : Big-O, Theta Analysis, Empirical Time Measurement
    What This Does : Converts block data into a unique 64-character hex hash.
@@ -77,7 +77,7 @@ string customHash(const string &input) {
 
 
 /* ============================================================================
-   👤 MEMBER 2 START: UNIT-II (DIVIDE AND CONQUER - MERGE SORT)
+    MEMBER 2 START: UNIT-II (DIVIDE AND CONQUER - MERGE SORT)
    ----------------------------------------------------------------------------
    Syllabus Topic : Divide & Conquer, Recurrence T(n) = 2T(n/2) + O(n)
    What This Does : Sorts all pending transactions from HIGHEST fee/KB to LOWEST.
@@ -126,7 +126,7 @@ void mergeSortTransactions(vector<Transaction> &arr, int left, int right) {
 
 
 /* ============================================================================
-   👤 MEMBER 3 START: UNIT-IV (GREEDY STRATEGY - FRACTIONAL KNAPSACK)
+   MEMBER 3 START: UNIT-IV (GREEDY STRATEGY - FRACTIONAL KNAPSACK)
    ----------------------------------------------------------------------------
    Syllabus Topic : Greedy Choice Property, Fractional Knapsack Problem
    What This Does : Packs highest-fee transactions into a 100 KB block limit.
@@ -198,7 +198,7 @@ PackedResult packBlockFractionalKnapsack(vector<Transaction> &sortedTxns, int ma
 
 
 /* ============================================================================
-   👤 MEMBER 4 START: UNIT-V (NETWORK FLOW - FORD-FULKERSON / EDMONDS-KARP)
+    MEMBER 4 START: UNIT-V (NETWORK FLOW - FORD-FULKERSON / EDMONDS-KARP)
    ----------------------------------------------------------------------------
    Syllabus Topic : Flow Networks, Augmenting Paths (BFS), Max-Flow Min-Cut
    What This Does : Checks if the payment network has enough liquidity capacity
@@ -325,11 +325,11 @@ int defaultDifficulty = 2;     // Default PoW leading zeros
 int blockCapacityKB = 100;     // Max block size limit (used by Member 3 Greedy)
 public:
 map<string, pair<string, double>> wallet; // Stores WalletID -> {UserName, Balance}
-// Constructor: Automatically creates and mines Block #0 (Genesis Block)
+// Constructor: Automatically creates and mines Block #0 (Block)
 Blockchain() {
-chain.push_back(Block(0, "Genesis Block", "0"));
+chain.push_back(Block(0, "Block", "0"));
 chain[0].mineBlock(1, false);
-cout << "Genesis Block Ready! Hash: "
+cout << "Block Ready! Hash: "
 << chain[0].getCurrentHash().substr(0, 16) << "...\n";
 }
 // Creates a new user wallet with 100 BTC starting balance
@@ -484,7 +484,7 @@ cout << "---------------------------------\n";
 bool isChainValid() {
 if (chain.empty()) return false;
 if (chain[0].getCurrentHash() != chain[0].calculateHash()) {
-setColor(12); cout << "Genesis block was tampered!\n"; setColor(7); return false;
+setColor(12); cout << "block was tampered!\n"; setColor(7); return false;
 }
 for (size_t i = 1; i < chain.size(); ++i) {
 // Check 1: Was this block's data modified?
