@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DAA Blockchain Transaction &amp; Mining Simulator</title>
+  <title>Blockchain Transaction &amp; Mining Simulator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
@@ -29,18 +29,14 @@
         </div>
         <div>
           <div class="title-row">
-            <h1>DAA Blockchain Transaction &amp; Mining Simulator</h1>
-            <span class="course-badge">CS3212 • 4-Member Algorithmic Pipeline</span>
+            <h1>Blockchain Transaction &amp; Mining Simulator</h1>
+            <span class="course-badge">Algorithmic Blockchain Simulation</span>
           </div>
-          <p class="subtitle">Interactive standalone visualization of Network Flow, Merge Sort, Fractional Knapsack, and Proof-of-Work Mining</p>
+          <p class="subtitle">Interactive visualization of Network Flow, Merge Sort, Fractional Knapsack, and Proof-of-Work Mining</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <div id="chain-health-pill" class="health-pill health-valid" role="status">
-          <span class="health-dot" aria-hidden="true"></span>
-          <span id="chain-health-text">Chain Valid</span>
-        </div>
         <button type="button" id="btn-quick-demo" class="btn btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -62,14 +58,6 @@
             <rect x="3" y="14" width="7" height="7" rx="1"/>
           </svg>
           4-Step Pipeline Workspace
-        </button>
-        <button type="button" role="tab" id="tab-benchmark" aria-selected="false" tabindex="-1">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-          </svg>
-          Live DAA Empirical Benchmarks
         </button>
       </div>
     </div>
@@ -120,7 +108,7 @@
               <code class="complexity-badge">O(16^d)</code>
             </div>
             <div class="pipe-title">4. Custom Hash &amp; PoW</div>
-            <div class="pipe-sub">Mine nonce &amp; verify O(N·L)</div>
+            <div class="pipe-sub">Mine nonce</div>
           </a>
         </section>
 
@@ -214,7 +202,7 @@
               <!-- Live Visual Network Flow Indicator -->
               <div id="maxflow-visualizer" class="flow-panel" aria-live="polite">
                 <div class="flow-panel-header">
-                  <span class="flow-panel-title">Live Network Flow Liquidity Check</span>
+                  <span class="flow-panel-title">Network Flow Liquidity Check</span>
                   <span id="flow-status-badge" class="flow-badge flow-neutral">Waiting for wallets</span>
                 </div>
                 <div id="flow-diagram-container" class="flow-diagram">
@@ -323,7 +311,7 @@
             <div>
               <div class="badge-row">
                 <span class="member-badge badge-m1">Member 1 • Unit I: Complexity, Custom Hash &amp; PoW</span>
-                <code class="complexity-badge">Hash O(L) • PoW O(16^d) • Verify O(N·L)</code>
+                <code class="complexity-badge">Hash O(L) • PoW O(16^d)</code>
               </div>
               <h2 id="step-4-heading">Step 4 — Proof-of-Work Miner &amp; Blockchain Ledger</h2>
             </div>
@@ -356,10 +344,6 @@
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                 </svg>
                 Mine Block from Mempool
-              </button>
-
-              <button type="button" id="btn-validate-chain" class="btn btn-secondary">
-                Validate Chain O(N·L)
               </button>
             </div>
           </div>
@@ -420,163 +404,6 @@
             <button type="button" id="btn-clear-log" class="btn btn-secondary btn-sm">Clear Log</button>
           </div>
           <div id="pipeline-log" class="pipeline-log mono" role="log" aria-live="polite"></div>
-        </section>
-
-      </div>
-    </div>
-
-    <!-- TAB PANEL 2: Live DAA Empirical Benchmarks -->
-    <div id="panel-benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden="until-found">
-      <div class="panel-inner">
-
-        <section class="card" aria-labelledby="bench-hero-heading">
-          <div class="card-header wrap-header">
-            <div>
-              <div class="badge-row">
-                <span class="member-badge badge-m1">Member 1 • O(16^d)</span>
-                <span class="member-badge badge-m2">Member 2 • Θ(n log n) vs O(n²)</span>
-              </div>
-              <h2 id="bench-hero-heading">Live Browser Empirical Complexity Benchmark</h2>
-            </div>
-            <button type="button" id="btn-run-benchmarks" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-              Run Empirical Benchmarks
-            </button>
-          </div>
-          <p class="card-desc">
-            Executes real JavaScript timing measurements directly in your browser using <code>performance.now()</code> on the exact <code>customHash</code>, Proof-of-Work, Merge Sort, and Bubble Sort algorithms from <code>Blockchain_Simulation.cpp</code>.
-          </p>
-          <div id="bench-progress-status" class="bench-status" role="status">Click <strong>Run Empirical Benchmarks</strong> to measure real runtime behavior.</div>
-        </section>
-
-        <div class="grid-two-col">
-
-          <!-- Benchmark 1: Member 1 PoW Difficulty 1-4 -->
-          <section class="card card-accent-m1" aria-labelledby="bench-pow-heading">
-            <div class="card-header">
-              <div>
-                <span class="member-badge badge-m1">Member 1 • Unit I</span>
-                <h3 id="bench-pow-heading">Proof-of-Work Exponential Growth O(16^d)</h3>
-              </div>
-            </div>
-            <p class="card-desc">
-              Mines a benchmark block across Difficulty <code>1</code> to <code>4</code>. Each extra hex zero multiplies expected nonce attempts by <code>16×</code>.
-            </p>
-
-            <div id="pow-chart-box" class="chart-box" aria-label="Proof of Work execution chart">
-              <div class="empty-state">Run benchmarks to plot Difficulty 1–4 Nonce attempts and time (ms).</div>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table" id="pow-bench-table">
-                <caption>Proof-of-Work empirical measurements across difficulty 1 to 4</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Difficulty</th>
-                    <th scope="col">Target Prefix</th>
-                    <th scope="col">Expected 16^d</th>
-                    <th scope="col">Nonces Tried</th>
-                    <th scope="col">Time (ms)</th>
-                  </tr>
-                </thead>
-                <tbody id="pow-bench-tbody">
-                  <tr><td colspan="5" class="table-empty">No benchmark data yet.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Benchmark 2: Member 2 Merge Sort vs Bubble Sort -->
-          <section class="card card-accent-m2" aria-labelledby="bench-sort-heading">
-            <div class="card-header">
-              <div>
-                <span class="member-badge badge-m2">Member 2 • Unit II</span>
-                <h3 id="bench-sort-heading">Sorting 3,000 Transactions: Θ(n log n) vs O(n²)</h3>
-              </div>
-            </div>
-            <p class="card-desc">
-              Generates <code>3,000</code> randomized mempool transactions and compares Divide &amp; Conquer <strong>Merge Sort</strong> against quadratic <strong>Bubble Sort</strong>.
-            </p>
-
-            <div id="sort-chart-box" class="chart-box" aria-label="Merge Sort vs Bubble Sort execution chart">
-              <div class="empty-state">Run benchmarks to compare Merge Sort vs Bubble Sort on 3,000 transactions.</div>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table" id="sort-bench-table">
-                <caption>Sorting 3,000 mempool transactions comparison</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Algorithm</th>
-                    <th scope="col">Complexity</th>
-                    <th scope="col">Dataset Size</th>
-                    <th scope="col">Time (ms)</th>
-                    <th scope="col">Speedup</th>
-                  </tr>
-                </thead>
-                <tbody id="sort-bench-tbody">
-                  <tr><td colspan="5" class="table-empty">No benchmark data yet.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-        </div>
-
-        <!-- 4-Member Algorithmic Reference Matrix -->
-        <section class="card" aria-labelledby="matrix-heading">
-          <div class="card-header">
-            <div>
-              <div class="card-eyebrow">Viva Reference</div>
-              <h3 id="matrix-heading">4-Member Syllabus &amp; Complexity Summary</h3>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <caption>Team member division matching Blockchain_Simulation.cpp</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Member</th>
-                  <th scope="col">DAA Syllabus Unit</th>
-                  <th scope="col">Algorithm</th>
-                  <th scope="col">Time Complexity</th>
-                  <th scope="col">Role in Blockchain</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="member-badge badge-m1">Member 1</span></td>
-                  <td>Unit I: Asymptotic Complexity &amp; Hashing</td>
-                  <td>Custom Hash, PoW Mining, Chain Scan</td>
-                  <td><code class="complexity-badge">O(L) / O(16^d) / O(N·L)</code></td>
-                  <td>Produces 64-char hex hashes, mines valid nonces, detects tampering</td>
-                </tr>
-                <tr>
-                  <td><span class="member-badge badge-m2">Member 2</span></td>
-                  <td>Unit II: Divide &amp; Conquer</td>
-                  <td>Merge Sort</td>
-                  <td><code class="complexity-badge">Θ(n log n)</code></td>
-                  <td>Ranks pending mempool transactions by highest <code>Fee/KB</code></td>
-                </tr>
-                <tr>
-                  <td><span class="member-badge badge-m3">Member 3</span></td>
-                  <td>Unit IV: Greedy Strategy</td>
-                  <td>Fractional Knapsack</td>
-                  <td><code class="complexity-badge">O(n)</code> (after sort)</td>
-                  <td>Maximizes miner fee inside <code>100 KB</code> block with proportional split</td>
-                </tr>
-                <tr>
-                  <td><span class="member-badge badge-m4">Member 4</span></td>
-                  <td>Unit V: Network Flow</td>
-                  <td>Ford-Fulkerson (Edmonds-Karp BFS)</td>
-                  <td><code class="complexity-badge">O(V·E²)</code></td>
-                  <td>Verifies available liquidity capacity from Sender to Receiver</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </section>
 
       </div>

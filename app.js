@@ -280,8 +280,6 @@
     defaultDifficulty: 2,
     txCounter: 1,
     isMining: false,
-    isBenchmarking: false,
-    tamperingBlockId: null,
     lastMiningNonce: 0,
     lastMiningMs: 0
   };
@@ -290,15 +288,12 @@
   const el = {
     srAnnouncer: document.getElementById('sr-announcer'),
     toastContainer: document.getElementById('toast-container'),
-    chainHealthPill: document.getElementById('chain-health-pill'),
-    chainHealthText: document.getElementById('chain-health-text'),
     btnQuickDemo: document.getElementById('btn-quick-demo'),
     btnResetAll: document.getElementById('btn-reset-all'),
 
     tabs: Array.from(document.querySelectorAll('[role="tab"]')),
     panels: {
-      'tab-pipeline': document.getElementById('panel-pipeline'),
-      'tab-benchmark': document.getElementById('panel-benchmark')
+      'tab-pipeline': document.getElementById('panel-pipeline')
     },
 
     walletForm: document.getElementById('wallet-form'),
@@ -329,32 +324,14 @@
 
     difficultyRadios: Array.from(document.querySelectorAll('input[name="pow-difficulty"]')),
     btnMineBlock: document.getElementById('btn-mine-block'),
-    btnValidateChain: document.getElementById('btn-validate-chain'),
     teleTarget: document.getElementById('tele-target'),
     teleNonce: document.getElementById('tele-nonce'),
     teleTime: document.getElementById('tele-time'),
     teleBlocks: document.getElementById('tele-blocks'),
-    teleIntegrity: document.getElementById('tele-integrity'),
-    tamperAlertBanner: document.getElementById('tamper-alert-banner'),
-    tamperAlertDetail: document.getElementById('tamper-alert-detail'),
-    btnRepairAll: document.getElementById('btn-repair-all'),
     blockchainLedger: document.getElementById('blockchain-ledger'),
 
     pipelineLog: document.getElementById('pipeline-log'),
-    btnClearLog: document.getElementById('btn-clear-log'),
-
-    tamperDialog: document.getElementById('tamper-dialog'),
-    tamperBlockIdLabel: document.getElementById('tamper-block-id-label'),
-    tamperForm: document.getElementById('tamper-form'),
-    tamperDataInput: document.getElementById('tamper-data-input'),
-    tamperCloseX: document.getElementById('tamper-close-x'),
-
-    btnRunBenchmarks: document.getElementById('btn-run-benchmarks'),
-    benchProgressStatus: document.getElementById('bench-progress-status'),
-    powChartBox: document.getElementById('pow-chart-box'),
-    powBenchTbody: document.getElementById('pow-bench-tbody'),
-    sortChartBox: document.getElementById('sort-chart-box'),
-    sortBenchTbody: document.getElementById('sort-bench-tbody')
+    btnClearLog: document.getElementById('btn-clear-log')
   };
 
   /* ================= HELPERS & LOGGING ================= */
@@ -629,98 +606,8 @@
     showToast(`Block #${newID} mined! Nonce: ${result.nonce.toLocaleString()} (${result.ms.toFixed(2)} ms)`, 'ok');
   }
 
-  function validateChainDetails() {
-    const blockStates = new Map();
-    if (state.chain.length === 0) {
-      return { isValid: false, firstError: 'Blockchain is empty.', blockStates, errorCount: 1 };
-    }
-
-    let firstError = '';
-    let errorCount = 0;
-
-    const g = state.chain[0];
-    const gDataOk = g.currentHash === g.calculateHash();
-    if (!gDataOk) {
-      firstError = 'Genesis Block #0 hash mismatch!';
-      errorCount++;
-    }
-    blockStates.set(0, { dataValid: gDataOk, linkValid: true, compromised: !gDataOk });
-
-    for (let i = 1; i < state.chain.length; i++) {
-      const curr = state.chain[i];
-      const prev = state.chain[i - 1];
-      const dataValid = curr.currentHash === curr.calculateHash();
-      const linkValid = curr.prevHash === prev.currentHash;
-      const compromised = !dataValid || !linkValid;
-
-      if (compromised) {
-        errorCount++;
-        if (!firstError) {
-          firstError = !dataValid
-            ? `Block #${curr.id} data tampered (currentHash !== calculateHash()).`
-            : `Broken hash link at Block #${curr.id} (prevHash !== Block #${prev.id} currentHash).`;
-        }
-      }
-      blockStates.set(i, { dataValid, linkValid, compromised });
-    }
-
-    return {
-      isValid: errorCount === 0,
-      firstError,
-      blockStates,
-      errorCount
-    };
-  }
-
-  function tamperBlock(blockId, newData) {
-    if (blockId <= 0 || blockId >= state.chain.length) {
-      showToast('Select a mined block (#1 or higher) to tamper.', 'err');
-      return;
-    }
-    state.chain[blockId].data = newData;
-    addLog(`[Tamper Attack] Block #${blockId} data modified to "${newData}" without re-mining!`, 'log-err');
-    const check = validateChainDetails();
-    addLog(`[Member 1 - Unit I Scan O(N·L)] ${check.firstError}`, 'log-err');
-    renderLedgerAndHealth();
-    showToast(`Block #${blockId} tampered! Chain validation failed.`, 'err');
-  }
-
-  async function remineFromBlock(startIndex) {
-    if (state.isMining) return;
-    if (startIndex <= 0 || startIndex >= state.chain.length) return;
-
-    state.isMining = true;
-    setMiningControlsDisabled(true);
-
-    let totalMs = 0;
-    let lastNonce = 0;
-
-    for (let i = startIndex; i < state.chain.length; i++) {
-      state.chain[i].prevHash = state.chain[i - 1].currentHash;
-      const res = await state.chain[i].mineAsync(state.defaultDifficulty, (nonce, ms) => {
-        el.teleNonce.textContent = nonce.toLocaleString();
-        el.teleTime.textContent = `${(totalMs + ms).toFixed(2)} ms`;
-      });
-      totalMs += res.ms;
-      lastNonce = res.nonce;
-      addLog(
-        `[Member 1 - Re-mine] Block #${state.chain[i].id} repaired in ${res.ms.toFixed(2)} ms | Nonce: ${res.nonce}`,
-        'log-m1'
-      );
-    }
-
-    state.lastMiningNonce = lastNonce;
-    state.lastMiningMs = totalMs;
-    state.isMining = false;
-    setMiningControlsDisabled(false);
-    renderLedgerAndHealth();
-    showToast(`Re-mined from Block #${startIndex} onward (${totalMs.toFixed(2)} ms). Chain is valid!`, 'ok');
-  }
-
   function setMiningControlsDisabled(disabled) {
     el.btnMineBlock.disabled = disabled;
-    el.btnValidateChain.disabled = disabled;
-    el.btnRepairAll.disabled = disabled;
     el.btnQuickDemo.disabled = disabled;
     el.btnResetAll.disabled = disabled;
   }
@@ -998,46 +885,26 @@
   }
 
   function renderLedgerAndHealth() {
-    const check = validateChainDetails();
-
     el.teleTarget.textContent = formatDifficultyTarget(state.defaultDifficulty);
     el.teleNonce.textContent = state.lastMiningNonce.toLocaleString();
     el.teleTime.textContent = `${state.lastMiningMs.toFixed(2)} ms`;
     el.teleBlocks.textContent = `${state.chain.length} Block${state.chain.length === 1 ? '' : 's'}`;
-    el.teleIntegrity.textContent = check.isValid
-      ? 'Valid (0 errors)'
-      : `Compromised (${check.errorCount} error${check.errorCount === 1 ? '' : 's'})`;
-    el.teleIntegrity.style.color = check.isValid ? 'var(--success-color)' : 'var(--danger-color)';
-
-    if (check.isValid) {
-      el.chainHealthPill.className = 'health-pill health-valid';
-      el.chainHealthText.textContent = 'Chain Valid';
-      el.tamperAlertBanner.hidden = true;
-    } else {
-      el.chainHealthPill.className = 'health-pill health-compromised';
-      el.chainHealthText.textContent = 'Chain Compromised';
-      el.tamperAlertDetail.textContent = check.firstError;
-      el.tamperAlertBanner.hidden = false;
-    }
 
     const parts = [];
     for (let i = 0; i < state.chain.length; i++) {
       const blk = state.chain[i];
-      const st = check.blockStates.get(i) || { dataValid: true, linkValid: true, compromised: false };
 
       if (i > 0) {
         parts.push(`
-          <div class="chain-link ${st.linkValid ? '' : 'link-broken'}" aria-hidden="true" title="${st.linkValid ? 'Valid hash link' : 'Broken hash link'}">
-            <span>${st.linkValid ? '→' : '✕'}</span>
-            <small style="font-size:0.65rem;font-family:var(--font-mono);">${st.linkValid ? 'LINK' : 'BROKEN'}</small>
+          <div class="chain-link" aria-hidden="true" title="Valid hash link">
+            <span>→</span>
+            <small style="font-size:0.65rem;font-family:var(--font-mono);">LINK</small>
           </div>
         `);
       }
 
       const isGenesis = blk.id === 0;
-      const cardCls = st.compromised ? 'block-tampered' : isGenesis ? 'block-genesis' : '';
-      const statusCls = st.compromised ? 'pill-tampered' : 'pill-valid';
-      const statusTxt = st.compromised ? (!st.dataValid ? 'Tampered Data' : 'Broken Link') : 'Valid';
+      const cardCls = isGenesis ? 'block-genesis' : '';
 
       parts.push(`
         <article class="block-card ${cardCls}" aria-label="Block ${blk.id}">
@@ -1045,7 +912,7 @@
             <div class="block-title">
               Block #${blk.id} ${isGenesis ? '<span class="course-badge">Genesis</span>' : ''}
             </div>
-            <span class="block-status-pill ${statusCls}">${statusTxt}</span>
+            <span class="block-status-pill pill-valid">Valid</span>
           </div>
 
           <div class="block-kv">
@@ -1068,22 +935,7 @@
             <span>${blk.miningTimeMs.toFixed(2)} ms</span>
           </div>
 
-          ${
-            !isGenesis
-              ? `<div class="block-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="tamper" data-block-id="${blk.id}">
-                    Tamper Block
-                  </button>
-                  ${
-                    st.compromised
-                      ? `<button type="button" class="btn btn-m1 btn-sm" data-action="remine" data-block-id="${blk.id}">
-                          Re-mine From #${blk.id}
-                        </button>`
-                      : ''
-                  }
-                </div>`
-              : `<div class="block-actions"><span class="wallet-sub">${escapeHtml(blk.timestamp)}</span></div>`
-          }
+          <div class="block-actions"><span class="wallet-sub">${escapeHtml(blk.timestamp)}</span></div>
         </article>
       `);
     }
@@ -1091,151 +943,7 @@
     el.blockchainLedger.innerHTML = parts.join('');
   }
 
-  /* ================= EMPIRICAL BENCHMARKS ================= */
-  async function runEmpiricalBenchmarks() {
-    if (state.isBenchmarking) return;
-    state.isBenchmarking = true;
-    el.btnRunBenchmarks.disabled = true;
-
-    const yieldFrame = () => new Promise((r) => setTimeout(r, 20));
-
-    // 1. Member 1 Benchmark: PoW Difficulty 1 to 4 (O(16^d))
-    const powResults = [];
-    for (let d = 1; d <= 4; d++) {
-      el.benchProgressStatus.textContent = `Running Member 1 PoW Benchmark — Difficulty ${d}/4...`;
-      await yieldFrame();
-      const testBlock = new Block(99, 'BenchmarkData', '0000');
-      const res = testBlock.mineSync(d);
-      powResults.push({
-        difficulty: d,
-        prefix: '0'.repeat(d),
-        expected: Math.pow(16, d),
-        nonces: res.nonce,
-        ms: res.ms
-      });
-      renderPowBenchmark(powResults);
-    }
-
-    // 2. Member 2 Benchmark: 3,000 random transactions (Merge Sort vs Bubble Sort)
-    el.benchProgressStatus.textContent = 'Running Member 2 Sorting Benchmark (3,000 random transactions)...';
-    await yieldFrame();
-
-    const pool1 = new Array(3000);
-    for (let i = 0; i < 3000; i++) {
-      const f = Math.floor(Math.random() * 100) + 1;
-      pool1[i] = {
-        senderID: 'WAL001',
-        receiverID: 'WAL002',
-        amount: 10.0,
-        fee: f,
-        sizeKB: 10,
-        feePerKB: f / 10.0
-      };
-    }
-    const pool2 = pool1.map((tx) => ({ ...tx }));
-
-    const t1 = performance.now();
-    mergeSortTransactions(pool1, 0, pool1.length - 1);
-    const t2 = performance.now();
-
-    // Bubble Sort descending by feePerKB (exact match to C++ lines 561-566)
-    for (let i = 0; i < pool2.length; i++) {
-      for (let j = 0; j + 1 < pool2.length - i; j++) {
-        if (pool2[j].feePerKB < pool2[j + 1].feePerKB) {
-          const tmp = pool2[j];
-          pool2[j] = pool2[j + 1];
-          pool2[j + 1] = tmp;
-        }
-      }
-    }
-    const t3 = performance.now();
-
-    const mergeMs = Math.max(0.01, t2 - t1);
-    const bubbleMs = Math.max(0.01, t3 - t2);
-    renderSortBenchmark(mergeMs, bubbleMs);
-
-    el.benchProgressStatus.innerHTML =
-      `Benchmarks complete! Merge Sort sorted 3,000 items in <strong>${mergeMs.toFixed(2)} ms</strong> vs Bubble Sort in <strong>${bubbleMs.toFixed(2)} ms</strong> (${(bubbleMs / mergeMs).toFixed(1)}× faster).`;
-    showToast('Empirical benchmarks completed.', 'ok');
-
-    state.isBenchmarking = false;
-    el.btnRunBenchmarks.disabled = false;
-  }
-
-  function renderPowBenchmark(results) {
-    const maxNonces = Math.max(...results.map((r) => r.nonces), 1);
-    el.powChartBox.innerHTML = `
-      <div class="bar-chart">
-        ${results
-          .map((r) => {
-            const pct = Math.max(3, (r.nonces / maxNonces) * 100);
-            return `
-              <div class="bar-row">
-                <span class="bar-label">Diff ${r.difficulty} (${r.prefix})</span>
-                <div class="bar-track"><div class="bar-fill bar-m1" style="width:${pct}%"></div></div>
-                <span class="bar-val">${r.nonces.toLocaleString()} • ${r.ms.toFixed(2)} ms</span>
-              </div>
-            `;
-          })
-          .join('')}
-      </div>
-    `;
-
-    el.powBenchTbody.innerHTML = results
-      .map(
-        (r) => `
-        <tr>
-          <td class="mono">D=${r.difficulty}</td>
-          <td class="mono">${r.prefix}...</td>
-          <td class="mono">${r.expected.toLocaleString()}</td>
-          <td class="mono"><strong>${r.nonces.toLocaleString()}</strong></td>
-          <td class="mono">${r.ms.toFixed(2)} ms</td>
-        </tr>
-      `
-      )
-      .join('');
-  }
-
-  function renderSortBenchmark(mergeMs, bubbleMs) {
-    const maxMs = Math.max(mergeMs, bubbleMs, 1);
-    const mergePct = Math.max(3, (mergeMs / maxMs) * 100);
-    const bubblePct = Math.max(3, (bubbleMs / maxMs) * 100);
-    const speedup = (bubbleMs / mergeMs).toFixed(1);
-
-    el.sortChartBox.innerHTML = `
-      <div class="bar-chart">
-        <div class="bar-row">
-          <span class="bar-label">Merge Sort</span>
-          <div class="bar-track"><div class="bar-fill bar-m2" style="width:${mergePct}%"></div></div>
-          <span class="bar-val">${mergeMs.toFixed(2)} ms</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Bubble Sort</span>
-          <div class="bar-track"><div class="bar-fill bar-bubble" style="width:${bubblePct}%"></div></div>
-          <span class="bar-val">${bubbleMs.toFixed(2)} ms</span>
-        </div>
-      </div>
-    `;
-
-    el.sortBenchTbody.innerHTML = `
-      <tr>
-        <td><strong>Merge Sort</strong></td>
-        <td><code class="complexity-badge">Θ(n log n)</code></td>
-        <td class="mono">3,000 txns</td>
-        <td class="mono"><strong>${mergeMs.toFixed(2)} ms</strong></td>
-        <td class="mono" style="color:var(--m2-color);font-weight:700;">${speedup}× faster</td>
-      </tr>
-      <tr>
-        <td>Bubble Sort</td>
-        <td><code class="complexity-badge">O(n²)</code></td>
-        <td class="mono">3,000 txns</td>
-        <td class="mono">${bubbleMs.toFixed(2)} ms</td>
-        <td class="mono">1.0× baseline</td>
-      </tr>
-    `;
-  }
-
-  /* ================= ACCESSIBLE TABS & DIALOG ================= */
+  /* ================= ACCESSIBLE TABS ================= */
   function selectTab(targetTab) {
     for (const tab of el.tabs) {
       const isSelected = tab === targetTab;
@@ -1278,21 +986,6 @@
       if (tab) selectTab(tab);
     });
   });
-
-  // Fallback light-dismiss for <dialog closedby="any"> where unsupported (e.g. Safari)
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = (e, dialog) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    el.tamperDialog.addEventListener('pointerdown', (e) => {
-      pressedOutside = outside(e, el.tamperDialog);
-    });
-    el.tamperDialog.addEventListener('pointerup', (e) => {
-      if (pressedOutside && outside(e, el.tamperDialog)) el.tamperDialog.close('');
-    });
-  }
 
   /* ================= EVENT LISTENERS ================= */
   el.btnQuickDemo.addEventListener('click', loadQuickDemo);
@@ -1350,66 +1043,9 @@
 
   el.btnMineBlock.addEventListener('click', mineBlockFromMempool);
 
-  el.btnValidateChain.addEventListener('click', () => {
-    const check = validateChainDetails();
-    renderLedgerAndHealth();
-    if (check.isValid) {
-      addLog(`[Member 1 - Unit I Scan O(N·L)] Verified ${state.chain.length} block(s): Blockchain is VALID.`, 'log-ok');
-      showToast(`Blockchain VALID (${state.chain.length} blocks verified in O(N·L)).`, 'ok');
-    } else {
-      addLog(`[Member 1 - Unit I Scan O(N·L)] ${check.firstError}`, 'log-err');
-      showToast(`Blockchain COMPROMISED! ${check.firstError}`, 'err');
-    }
-  });
-
-  el.btnRepairAll.addEventListener('click', () => {
-    const check = validateChainDetails();
-    if (check.isValid) return;
-    let firstBad = 1;
-    for (let i = 1; i < state.chain.length; i++) {
-      if (check.blockStates.get(i)?.compromised) {
-        firstBad = i;
-        break;
-      }
-    }
-    remineFromBlock(firstBad);
-  });
-
-  el.blockchainLedger.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn) return;
-    const action = btn.dataset.action;
-    const blockId = parseInt(btn.dataset.blockId, 10);
-
-    if (action === 'tamper') {
-      const blk = state.chain[blockId];
-      if (!blk) return;
-      state.tamperingBlockId = blockId;
-      el.tamperBlockIdLabel.textContent = String(blockId);
-      el.tamperDataInput.value = blk.data + ' [HACKED: 9999 BTC]';
-      el.tamperDialog.showModal();
-    } else if (action === 'remine') {
-      remineFromBlock(blockId);
-    }
-  });
-
-  el.tamperCloseX.addEventListener('click', () => el.tamperDialog.close('cancel'));
-
-  el.tamperDialog.addEventListener('close', () => {
-    const choice = el.tamperDialog.returnValue;
-    el.tamperDialog.returnValue = '';
-    if (choice === 'tamper' && state.tamperingBlockId !== null) {
-      const fakeData = el.tamperDataInput.value.trim() || 'TAMPERED_DATA';
-      tamperBlock(state.tamperingBlockId, fakeData);
-    }
-    state.tamperingBlockId = null;
-  });
-
   el.btnClearLog.addEventListener('click', () => {
     el.pipelineLog.innerHTML = '';
   });
-
-  el.btnRunBenchmarks.addEventListener('click', runEmpiricalBenchmarks);
 
   /* ================= BOOTSTRAP ================= */
   initBlockchain();

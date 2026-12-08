@@ -124,7 +124,6 @@ void mergeSortTransactions(vector<Transaction> &arr, int left, int right) {
 
 /* =============================== MEMBER 2 END =============================== */
 
-
 /* ============================================================================
    MEMBER 3 START: UNIT-IV (GREEDY STRATEGY - FRACTIONAL KNAPSACK)
    ----------------------------------------------------------------------------
@@ -195,7 +194,6 @@ PackedResult packBlockFractionalKnapsack(vector<Transaction> &sortedTxns, int ma
 }
 
 /* =============================== MEMBER 3 END =============================== */
-
 
 /* ============================================================================
     MEMBER 4 START: UNIT-V (NETWORK FLOW - FORD-FULKERSON / EDMONDS-KARP)
@@ -585,18 +583,7 @@ while (true) {
 setColor(14);
 cout << "\n===== DAA BLOCKCHAIN SIMULATOR (4-MEMBER EDITION) =====\n";
 setColor(7);
-cout << "1.  Register New User\n";
-cout << "2.  View All Wallets\n";
-cout << "3.  Create Transaction (Member 4: Network Flow Check)\n";
-cout << "4.  View Pending Mempool\n";
-cout << "5.  Mine Block (Member 2: Merge Sort -> Member 3: Greedy -> Member 1: PoW)\n";
-cout << "6.  View Blockchain Ledger\n";
-cout << "7.  Validate Blockchain (Member 1: O(N*L) Scan)\n";
-cout << "8.  Tamper with a Block\n";
-cout << "9.  Re-mine from a Block\n";
-cout << "10. Set Mining Difficulty (Current: " << BC.getDefaultDifficulty() << ")\n";
-cout << "11. Run DAA Empirical Benchmark (10/10 Viva Demo)\n";
-cout << "0.  Exit\n";
+cout << "1. Register User  2. Add Transaction  3. Mine Block  0. Exit\n";
 cout << "-------------------------------------------------------\n";
 cout << "Enter choice: ";
 if (!(cin >> choice)) {
@@ -611,8 +598,7 @@ string name;
 cout << "Enter Username: "; getline(cin, name);
 BC.RegisterUser(name);
 }
-else if (choice == 2) { BC.PrintWallets(); }
-else if (choice == 3) {
+else if (choice == 2) {
 string sID, rID; double amt, fee; int sizeKB;
 cout << "Sender Wallet ID (e.g., WAL001): ";   getline(cin, sID);
 cout << "Receiver Wallet ID (e.g., WAL002): "; getline(cin, rID);
@@ -628,53 +614,8 @@ cin.ignore(numeric_limits<streamsize>::max(), '\n');
 BC.CreateTransaction(sID, rID, amt, fee, sizeKB);
 }
 }
-else if (choice == 4) { BC.ViewMempool(); }
-else if (choice == 5) { BC.MineBlockFromMempool(); }
-else if (choice == 6) { BC.PrintChain(); }
-else if (choice == 7) {
-if (BC.isChainValid()) { setColor(10); cout << "Blockchain is VALID.\n"; }
-else { setColor(12); cout << "Blockchain COMPROMISED!\n"; }
-setColor(7);
-}
-else if (choice == 8) {
-int id; string fakeData;
-cout << "Block ID to tamper: "; cin >> id;
-if (!cin) {
-cin.clear();
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-cout << "Invalid Block ID.\n";
-} else {
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-cout << "New fake data: ";      getline(cin, fakeData);
-BC.TamperBlock(id, fakeData);
-}
-}
-else if (choice == 9) {
-int start, diff;
-cout << "Start Block ID: ";   cin >> start;
-cout << "Difficulty (1-4): "; cin >> diff;
-if (!cin) {
-cin.clear();
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-cout << "Invalid re-mining input.\n";
-} else {
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-BC.RemineFromBlock(start, diff);
-}
-}
-else if (choice == 10) {
-int d; cout << "Set difficulty (0-5): "; cin >> d;
-if (!cin) {
-cin.clear();
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-cout << "Invalid difficulty input.\n";
-} else {
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-BC.setDefaultDifficulty(d);
-}
-}
-else if (choice == 11) { BC.RunEmpiricalBenchmark(); }
-else if (choice == 0)  { break; }
+else if (choice == 3) { BC.MineBlockFromMempool(); }
+else if (choice == 0) { break; }
 else { cout << "Invalid choice.\n"; }
 }
 return 0;
