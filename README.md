@@ -15,13 +15,26 @@ In this Course Project, we built a **working Blockchain Simulator in C++** that 
 
 ---
 
-## ⚙️ 2. How Our Project Works (Step-by-Step Pipeline)
-Whenever a user creates and mines a transaction in our simulator, **four real DAA algorithms** execute in a connected pipeline:
+## 📊 2. Project Workflow Flowchart (Easy to Memorize & Explain)
+GitHub renders this diagram visually—showing how a transaction flows through all **4 team members' algorithms** from creation to mining:
 
-1. **Network Liquidity Check (Unit V – Network Flow):** Before accepting a payment, the system checks if the wallet network has enough transfer capacity to route the BTC from Sender to Receiver using **Ford-Fulkerson (Edmonds-Karp BFS)**.
-2. **Transaction Prioritization (Unit II – Divide & Conquer):** Valid transactions wait in a **Pending Mempool**. Before mining a block, **Merge Sort** sorts all pending transactions from highest `Fee/KB` to lowest so miners earn maximum reward.
-3. **Optimal Block Packing (Unit IV – Greedy Strategy):** Every block has a strict size limit (**100 KB**). **Fractional Knapsack** greedily packs the highest-fee transactions into the block—and if the last transaction exceeds remaining space, it splits it proportionally and leaves the rest in the mempool for the next block.
-4. **Mining & Tamper Detection (Unit I – Complexity & Hashing):** Our **Custom Hash** function and **Proof-of-Work (PoW)** algorithm find a valid nonce with leading zeros (`00...`) to seal the block. If anyone modifies past block data, our linear chain validator immediately detects the broken hash link.
+```mermaid
+flowchart TD
+    A([👤 1. Register Wallets<br/>WAL001 & WAL002 = 100 BTC]) --> B[💸 2. Create Transaction<br/>Sender, Receiver, Amount, Fee, Size KB]
+    B --> C{🌐 Member 4: Unit-V<br/>Ford-Fulkerson Max-Flow<br/>Capacity >= Amount?}
+    C -- No --> D([❌ Reject Transaction])
+    C -- Yes --> E[📥 3. Add to Pending Mempool]
+    E --> F[🔀 Member 2: Unit-II<br/>Merge Sort Mempool<br/>Sort by Highest Fee/KB]
+    F --> G[🎒 Member 3: Unit-IV<br/>Greedy Fractional Knapsack<br/>Pack up to 100 KB Block Limit]
+    G --> H[⛏️ Member 1: Unit-I<br/>Custom Hash & Proof-of-Work<br/>Find Nonce with Leading Zeros]
+    H --> I([⛓️ 4. Block Sealed & Added to Ledger<br/>Verified in O N*L Time])
+```
+
+### How to Explain This Flow in 4 Lines to Sir:
+1. **Member 4 (Unit V – Network Flow):** Checks if enough Max-Flow liquidity exists between Sender and Receiver (`O(V·E²)`).
+2. **Member 2 (Unit II – Divide & Conquer):** Sorts pending transactions by highest `Fee/KB` using Merge Sort (`Θ(n log n)`).
+3. **Member 3 (Unit IV – Greedy):** Packs the best transactions into a `100 KB` block limit using Fractional Knapsack (`O(n)`).
+4. **Member 1 (Unit I – Complexity & Hashing):** Mines the block using Proof-of-Work (`O(16^d)`) and validates the chain (`O(N·L)`).
 
 ---
 
@@ -30,16 +43,14 @@ Whenever a user creates and mines a transaction in our simulator, **four real DA
 
 | Member | Syllabus Unit | Algorithm Implemented | Lines in Code | Role & Time Complexity |
 | :--- | :--- | :--- | :--- | :--- |
-| **Member 1** | **Unit I:** Complexity & Hashing | **Custom Hash, Proof-of-Work & Chain Validation** | **Lines 48 – 77**<br>**Lines 271 – 314**<br>**Lines 457 – 470** | Generates 64-char hex hashes in **O(L)**, mines blocks in **\(O(16^d)\)** average time, and verifies chain integrity in **\(O(N \cdot L)\)**. |
-| **Member 2** | **Unit II:** Divide & Conquer | **Merge Sort** | **Lines 79 – 122** | Sorts pending mempool transactions by highest `Fee/KB`. Recurrence T(n) = 2T(n/2) + O(n) solves to **\(\Theta(n \log n)\)**. |
+| **Member 1** | **Unit I:** Complexity & Hashing | **Custom Hash, Proof-of-Work & Chain Validation** | **Lines 48 – 77**<br>**Lines 271 – 314**<br>**Lines 457 – 470** | Generates 64-char hex hashes in **O(L)**, mines blocks in **O(16^d)** average time, and verifies chain integrity in **O(N · L)**. |
+| **Member 2** | **Unit II:** Divide & Conquer | **Merge Sort** | **Lines 79 – 122** | Sorts pending mempool transactions by highest `Fee/KB`. Recurrence `T(n) = 2T(n/2) + O(n)` solves to **Θ(n log n)**. |
 | **Member 3** | **Unit IV:** Greedy Strategy | **Fractional Knapsack** | **Lines 124 – 184** | Greedily packs highest-profit transactions into a **100 KB** block limit, splitting partial transactions in **O(n)** after sorting. |
-| **Member 4** | **Unit V:** Network Flow | **Ford-Fulkerson (Edmonds-Karp BFS)** | **Lines 186 – 250** | Models wallets as a flow network and finds augmenting paths via BFS to verify transfer liquidity in **\(O(V \cdot E^2)\)**. |
+| **Member 4** | **Unit V:** Network Flow | **Ford-Fulkerson (Edmonds-Karp BFS)** | **Lines 186 – 250** | Models wallets as a flow network and finds augmenting paths via BFS to verify transfer liquidity in **O(V · E²)**. |
 
 ---
 
 ## ▶️ 4. How to Compile & Run
-Open the terminal inside the project folder and run:
-
 ```bash
 g++ Blockchain_Simulation.cpp -o Blockchain_Simulation.exe
 ./Blockchain_Simulation.exe
@@ -47,53 +58,49 @@ g++ Blockchain_Simulation.cpp -o Blockchain_Simulation.exe
 
 ---
 
-## 🧪 5. Sample Input & Output
+## ⚡ 5. Quick 30-Second Demo Input & Output
 
-### Sample Input (Complete Demo Run)
+### Quick Sample Input (Copy & Paste)
 ```text
 1
-Rohan
+A
 1
-Sneha
+B
+3
+WAL001
+WAL002
+20
+5
+60
 3
 WAL001
 WAL002
 30
-3
+10
 60
-3
-WAL001
-WAL002
-40
-12
-60
-4
 5
-8
-1
-WAL001->WAL002:999BTC
 7
 11
 0
 ```
 
-### Sample Terminal Output
+### Matching Terminal Output
 ```text
 Genesis Block Ready! Hash: 08a4f2c91b7e3d05...
 
 Enter choice: 1
-Enter Username: Rohan
-Registered: Rohan | ID: WAL001 | Balance: 100 BTC
+Enter Username: A
+Registered: A | ID: WAL001 | Balance: 100 BTC
 
 Enter choice: 1
-Enter Username: Sneha
-Registered: Sneha | ID: WAL002 | Balance: 100 BTC
+Enter Username: B
+Registered: B | ID: WAL002 | Balance: 100 BTC
 
 Enter choice: 3
 Sender Wallet ID (e.g., WAL001): WAL001
 Receiver Wallet ID (e.g., WAL002): WAL002
-Amount (BTC): 30
-Miner Fee (BTC): 3
+Amount (BTC): 20
+Miner Fee (BTC): 5
 Transaction Size (KB, e.g., 60): 60
   [Member 4 - Unit V Max-Flow] Available network flow: 100 BTC
 Transaction added to Mempool! (Pending count: 1)
@@ -101,33 +108,23 @@ Transaction added to Mempool! (Pending count: 1)
 Enter choice: 3
 Sender Wallet ID (e.g., WAL001): WAL001
 Receiver Wallet ID (e.g., WAL002): WAL002
-Amount (BTC): 40
-Miner Fee (BTC): 12
+Amount (BTC): 30
+Miner Fee (BTC): 10
 Transaction Size (KB, e.g., 60): 60
   [Member 4 - Unit V Max-Flow] Available network flow: 100 BTC
 Transaction added to Mempool! (Pending count: 2)
 
-Enter choice: 4
-===== Pending Mempool Transactions =====
-1. WAL001 -> WAL002 | Amt: 30.00 BTC | Fee: 3.00 BTC | Size: 60 KB | Fee/KB: 0.05
-2. WAL001 -> WAL002 | Amt: 40.00 BTC | Fee: 12.00 BTC | Size: 60 KB | Fee/KB: 0.20
-
 Enter choice: 5
   [Member 2 - Unit II Merge Sort] Sorted mempool by fee/KB (O(n log n)).
-  [Member 3 - Unit IV Greedy] Packed 100/100 KB | Miner Fee Earned: 14.00 BTC
-  [Member 1 - Unit I PoW] Block Mined in 2 ms | Nonce: 184
+  [Member 3 - Unit IV Greedy] Packed 100/100 KB | Miner Fee Earned: 13.33 BTC
+  [Member 1 - Unit I PoW] Block Mined in 1 ms | Nonce: 142
 Block #1 Mined Successfully! Remaining in Mempool: 1
 
-Enter choice: 8
-Block ID to tamper: 1
-New fake data: WAL001->WAL002:999BTC
-Block 1 data modified!
-
 Enter choice: 7
-Block 1 was tampered!
-Blockchain COMPROMISED!
+Blockchain is VALID.
 
 Enter choice: 11
+
 ===== DAA EMPIRICAL COMPLEXITY BENCHMARK =====
 
 [Member 1 - Unit I] Proof-of-Work Growth (Difficulty 1 to 4):
@@ -143,4 +140,6 @@ Enter choice: 11
 [Member 3 - Unit IV] Fractional Knapsack packs 100 KB block in O(n) after sort.
 [Member 4 - Unit V ] Ford-Fulkerson verifies Max-Flow liquidity in O(V * E^2).
 ==============================================
+
+Enter choice: 0
 ```
