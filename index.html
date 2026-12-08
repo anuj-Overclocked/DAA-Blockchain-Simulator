@@ -46,21 +46,6 @@
         <button type="button" id="btn-reset-all" class="btn btn-secondary">Reset</button>
       </div>
     </div>
-
-    <!-- Navigation Tabs -->
-    <div class="container tab-bar-wrap">
-      <div class="tablist" role="tablist" aria-label="Simulator views">
-        <button type="button" role="tab" id="tab-pipeline" aria-selected="true" tabindex="0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-          </svg>
-          4-Step Pipeline Workspace
-        </button>
-      </div>
-    </div>
   </header>
 
   <!-- Main Content -->
@@ -69,8 +54,8 @@
     <!-- Toast Notification Banner -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <!-- TAB PANEL 1: 4-Step Pipeline Workspace -->
-    <div id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" tabindex="0">
+    <!-- 4-Step Pipeline Workspace -->
+    <div id="panel-pipeline">
       <div class="panel-inner">
 
         <!-- 4-Member Algorithmic Pipeline Strip -->
@@ -365,10 +350,6 @@
             <div class="tele-stat">
               <span class="tele-label">Chain Length</span>
               <span class="tele-value mono" id="tele-blocks">1 Block</span>
-            </div>
-            <div class="tele-stat">
-              <span class="tele-label">Integrity Scan</span>
-              <span class="tele-value" id="tele-integrity">Valid (0 errors)</span>
             </div>
           </div>
 

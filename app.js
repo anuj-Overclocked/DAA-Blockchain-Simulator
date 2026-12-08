@@ -291,11 +291,6 @@
     btnQuickDemo: document.getElementById('btn-quick-demo'),
     btnResetAll: document.getElementById('btn-reset-all'),
 
-    tabs: Array.from(document.querySelectorAll('[role="tab"]')),
-    panels: {
-      'tab-pipeline': document.getElementById('panel-pipeline')
-    },
-
     walletForm: document.getElementById('wallet-form'),
     walletUsername: document.getElementById('wallet-username'),
     walletCountPill: document.getElementById('wallet-count-pill'),
@@ -912,7 +907,6 @@
             <div class="block-title">
               Block #${blk.id} ${isGenesis ? '<span class="course-badge">Genesis</span>' : ''}
             </div>
-            <span class="block-status-pill pill-valid">Valid</span>
           </div>
 
           <div class="block-kv">
@@ -942,50 +936,6 @@
 
     el.blockchainLedger.innerHTML = parts.join('');
   }
-
-  /* ================= ACCESSIBLE TABS ================= */
-  function selectTab(targetTab) {
-    for (const tab of el.tabs) {
-      const isSelected = tab === targetTab;
-      tab.setAttribute('aria-selected', String(isSelected));
-      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-      const panel = el.panels[tab.id];
-      if (panel) {
-        if (isSelected) {
-          panel.removeAttribute('hidden');
-          panel.setAttribute('tabindex', '0');
-        } else {
-          panel.hidden = 'until-found';
-          panel.removeAttribute('tabindex');
-        }
-      }
-    }
-    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-
-  el.tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        const next = el.tabs[(index + 1) % el.tabs.length];
-        next.focus();
-        selectTab(next);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const prev = el.tabs[(index - 1 + el.tabs.length) % el.tabs.length];
-        prev.focus();
-        selectTab(prev);
-      }
-    });
-  });
-
-  Object.entries(el.panels).forEach(([tabId, panel]) => {
-    panel.addEventListener('beforematch', () => {
-      const tab = document.getElementById(tabId);
-      if (tab) selectTab(tab);
-    });
-  });
 
   /* ================= EVENT LISTENERS ================= */
   el.btnQuickDemo.addEventListener('click', loadQuickDemo);
