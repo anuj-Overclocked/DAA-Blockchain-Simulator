@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAA Blockchain Transaction &amp; Mining Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to simulator</a>
+
+  <!-- Single polite live region for accessible status announcements -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="7" height="10" rx="2"/>
+            <rect x="15" y="7" width="7" height="10" rx="2"/>
+            <path d="M9 12h6"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1>DAA Blockchain Transaction &amp; Mining Simulator</h1>
+            <span class="course-badge">CS3212 • 4-Member Algorithmic Pipeline</span>
+          </div>
+          <p class="subtitle">Interactive standalone visualization of Network Flow, Merge Sort, Fractional Knapsack, and Proof-of-Work Mining</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="chain-health-pill" class="health-pill health-valid" role="status">
+          <span class="health-dot" aria-hidden="true"></span>
+          <span id="chain-health-text">Chain Valid</span>
+        </div>
+        <button type="button" id="btn-quick-demo" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          Load Quick Demo
+        </button>
+        <button type="button" id="btn-reset-all" class="btn btn-secondary">Reset</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="container tab-bar-wrap">
+      <div class="tablist" role="tablist" aria-label="Simulator views">
+        <button type="button" role="tab" id="tab-pipeline" aria-selected="true" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          4-Step Pipeline Workspace
+        </button>
+        <button type="button" role="tab" id="tab-benchmark" aria-selected="false" tabindex="-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Live DAA Empirical Benchmarks
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container main-shell" tabindex="-1">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- TAB PANEL 1: 4-Step Pipeline Workspace -->
+    <div id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" tabindex="0">
+      <div class="panel-inner">
+
+        <!-- 4-Member Algorithmic Pipeline Strip -->
+        <section class="pipeline-strip" aria-label="4-Member Algorithmic Pipeline Overview">
+          <a href="#step-1-card" class="pipe-node pipe-m4" data-member="4">
+            <div class="pipe-top">
+              <span class="member-badge badge-m4">Member 4 • Unit V</span>
+              <code class="complexity-badge">O(V·E²)</code>
+            </div>
+            <div class="pipe-title">1. Ford-Fulkerson Max-Flow</div>
+            <div class="pipe-sub">Verify sender→receiver liquidity</div>
+          </a>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <a href="#step-2-card" class="pipe-node pipe-m2" data-member="2">
+            <div class="pipe-top">
+              <span class="member-badge badge-m2">Member 2 • Unit II</span>
+              <code class="complexity-badge">Θ(n log n)</code>
+            </div>
+            <div class="pipe-title">2. Merge Sort Mempool</div>
+            <div class="pipe-sub">Rank by highest Fee/KB</div>
+          </a>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <a href="#step-3-card" class="pipe-node pipe-m3" data-member="3">
+            <div class="pipe-top">
+              <span class="member-badge badge-m3">Member 3 • Unit IV</span>
+              <code class="complexity-badge">O(n)</code>
+            </div>
+            <div class="pipe-title">3. Fractional Knapsack</div>
+            <div class="pipe-sub">Pack 100 KB block greedily</div>
+          </a>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <a href="#step-4-card" class="pipe-node pipe-m1" data-member="1">
+            <div class="pipe-top">
+              <span class="member-badge badge-m1">Member 1 • Unit I</span>
+              <code class="complexity-badge">O(16^d)</code>
+            </div>
+            <div class="pipe-title">4. Custom Hash &amp; PoW</div>
+            <div class="pipe-sub">Mine nonce &amp; verify O(N·L)</div>
+          </a>
+        </section>
+
+        <!-- Row 1: Wallet Manager + Step 1 (Create Tx & Member 4 Max-Flow) -->
+        <div class="grid-two-col">
+
+          <!-- Wallet Manager Card -->
+          <section class="card" aria-labelledby="wallets-heading">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">Accounts &amp; Balances</div>
+                <h2 id="wallets-heading">Wallet Manager</h2>
+              </div>
+              <span class="count-pill" id="wallet-count-pill">0 Wallets</span>
+            </div>
+
+            <form id="wallet-form" class="inline-form" novalidate aria-labelledby="wallets-heading">
+              <div class="field grow">
+                <label for="wallet-username">Username <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="wallet-username"
+                  name="username"
+                  placeholder="e.g. Alice"
+                  required
+                  maxlength="24"
+                  autocorrect="off"
+                  spellcheck="false"
+                  data-error="wallet-username-error"
+                >
+                <div id="wallet-username-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a non-empty username to create a wallet.
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary form-btn">
+                + Register Wallet (100 BTC)
+              </button>
+            </form>
+
+            <div id="wallet-list" class="wallet-grid" aria-live="polite">
+              <div class="empty-state">
+                No wallets registered yet. Register users above or click <strong>Load Quick Demo</strong>.
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 1: Create Transaction + Member 4 Max-Flow -->
+          <section id="step-1-card" class="card card-accent-m4" aria-labelledby="step-1-heading">
+            <div class="card-header">
+              <div>
+                <div class="badge-row">
+                  <span class="member-badge badge-m4">Member 4 • Unit V: Network Flow</span>
+                  <code class="complexity-badge">Edmonds-Karp BFS • O(V·E²)</code>
+                </div>
+                <h2 id="step-1-heading">Step 1 — Create Transaction &amp; Max-Flow Check</h2>
+              </div>
+            </div>
+
+            <form id="tx-form" class="tx-form" novalidate aria-labelledby="step-1-heading">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="tx-sender">Sender Wallet</label>
+                  <select id="tx-sender" name="sender" required data-error="tx-sender-error"></select>
+                  <div id="tx-sender-error" class="error-msg">Select a sender wallet.</div>
+                </div>
+                <div class="field">
+                  <label for="tx-receiver">Receiver Wallet</label>
+                  <select id="tx-receiver" name="receiver" required data-error="tx-receiver-error"></select>
+                  <div id="tx-receiver-error" class="error-msg">Select a distinct receiver wallet.</div>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="tx-amount">Amount (BTC)</label>
+                  <input type="number" id="tx-amount" name="amount" min="0.01" step="0.01" value="20" required data-error="tx-amount-error">
+                  <div id="tx-amount-error" class="error-msg">Amount must be &gt; 0.</div>
+                </div>
+                <div class="field">
+                  <label for="tx-fee">Miner Fee (BTC)</label>
+                  <input type="number" id="tx-fee" name="fee" min="0" step="0.01" value="5" required data-error="tx-fee-error">
+                  <div id="tx-fee-error" class="error-msg">Fee must be &ge; 0.</div>
+                </div>
+                <div class="field">
+                  <label for="tx-size">Size (KB)</label>
+                  <input type="number" id="tx-size" name="sizeKB" min="1" step="1" value="60" required data-error="tx-size-error">
+                  <div id="tx-size-error" class="error-msg">Size must be &ge; 1 KB.</div>
+                </div>
+              </div>
+
+              <!-- Live Visual Network Flow Indicator -->
+              <div id="maxflow-visualizer" class="flow-panel" aria-live="polite">
+                <div class="flow-panel-header">
+                  <span class="flow-panel-title">Live Network Flow Liquidity Check</span>
+                  <span id="flow-status-badge" class="flow-badge flow-neutral">Waiting for wallets</span>
+                </div>
+                <div id="flow-diagram-container" class="flow-diagram">
+                  <p class="flow-placeholder">Register at least 2 wallets to visualize augmenting paths and Max-Flow capacity.</p>
+                </div>
+                <div id="flow-metrics" class="flow-metrics"></div>
+              </div>
+
+              <div class="form-actions">
+                <div id="tx-form-feedback" class="inline-feedback" role="status"></div>
+                <button type="submit" class="btn btn-m4">
+                  Verify Max-Flow &amp; Add to Mempool
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- Row 2: Step 2 (Mempool + Member 2 Merge Sort) & Step 3 (Block Packer + Member 3 Fractional Knapsack) -->
+        <div class="grid-two-col">
+
+          <!-- Step 2: Mempool & Member 2 Merge Sort -->
+          <section id="step-2-card" class="card card-accent-m2" aria-labelledby="step-2-heading">
+            <div class="card-header">
+              <div>
+                <div class="badge-row">
+                  <span class="member-badge badge-m2">Member 2 • Unit II: Divide &amp; Conquer</span>
+                  <code class="complexity-badge">Merge Sort • Θ(n log n)</code>
+                </div>
+                <h2 id="step-2-heading">Step 2 — Pending Mempool</h2>
+              </div>
+              <div class="header-controls">
+                <span id="mempool-sort-state" class="status-chip chip-neutral">Unsorted</span>
+                <button type="button" id="btn-sort-mempool" class="btn btn-m2 btn-sm">
+                  Run Merge Sort (Fee/KB ↓)
+                </button>
+              </div>
+            </div>
+
+            <p class="card-desc">
+              Recursively divides the mempool into halves <code>T(n) = 2T(n/2) + O(n)</code> and merges by descending <code>Fee/KB</code> priority.
+            </p>
+
+            <div id="mempool-list" class="mempool-list" aria-live="polite">
+              <div class="empty-state">
+                Mempool is empty. Create transactions in Step 1 or click <strong>Load Quick Demo</strong>.
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Block Packer & Member 3 Fractional Knapsack -->
+          <section id="step-3-card" class="card card-accent-m3" aria-labelledby="step-3-heading">
+            <div class="card-header">
+              <div>
+                <div class="badge-row">
+                  <span class="member-badge badge-m3">Member 3 • Unit IV: Greedy Strategy</span>
+                  <code class="complexity-badge">Fractional Knapsack • O(n)</code>
+                </div>
+                <h2 id="step-3-heading">Step 3 — 100 KB Block Packer</h2>
+              </div>
+              <span class="count-pill" id="knapsack-fee-pill">Est. Fee: 0.00 BTC</span>
+            </div>
+
+            <p class="card-desc">
+              Greedily selects highest <code>Fee/KB</code> transactions into the <strong>100 KB</strong> block limit. Splits any overflowing boundary transaction proportionally.
+            </p>
+
+            <!-- 100 KB Block Capacity Progress Bar -->
+            <div class="capacity-box">
+              <div class="capacity-header">
+                <span class="capacity-label">Block Capacity Utilization</span>
+                <span class="capacity-value mono" id="capacity-readout">0 / 100 KB (0%)</span>
+              </div>
+              <div
+                class="capacity-bar"
+                role="progressbar"
+                aria-label="Block capacity used in kilobytes"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="capacity-progressbar"
+              >
+                <div id="capacity-segments" class="capacity-segments"></div>
+              </div>
+              <div class="capacity-legend">
+                <span><i class="dot dot-whole" aria-hidden="true"></i> Whole Tx</span>
+                <span><i class="dot dot-partial" aria-hidden="true"></i> Fractional Split</span>
+                <span><i class="dot dot-free" aria-hidden="true"></i> Free Space</span>
+              </div>
+            </div>
+
+            <!-- Packing Preview Breakdown -->
+            <div id="knapsack-breakdown" class="knapsack-breakdown">
+              <div class="empty-state">
+                Add transactions to preview greedy packing, proportional splits, and mempool leftovers.
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Row 3: Step 4 (PoW Miner & Ledger + Member 1 Custom Hash & Validation) -->
+        <section id="step-4-card" class="card card-accent-m1" aria-labelledby="step-4-heading">
+          <div class="card-header wrap-header">
+            <div>
+              <div class="badge-row">
+                <span class="member-badge badge-m1">Member 1 • Unit I: Complexity, Custom Hash &amp; PoW</span>
+                <code class="complexity-badge">Hash O(L) • PoW O(16^d) • Verify O(N·L)</code>
+              </div>
+              <h2 id="step-4-heading">Step 4 — Proof-of-Work Miner &amp; Blockchain Ledger</h2>
+            </div>
+
+            <div class="miner-controls">
+              <fieldset class="difficulty-fieldset">
+                <legend class="sr-label">PoW Difficulty (Leading Zeros)</legend>
+                <div class="segmented-group" role="radiogroup" aria-label="Proof of Work difficulty">
+                  <label class="seg-option">
+                    <input type="radio" name="pow-difficulty" value="1">
+                    <span>D=1</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="pow-difficulty" value="2" checked>
+                    <span>D=2</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="pow-difficulty" value="3">
+                    <span>D=3</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="pow-difficulty" value="4">
+                    <span>D=4</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <button type="button" id="btn-mine-block" class="btn btn-m1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                Mine Block from Mempool
+              </button>
+
+              <button type="button" id="btn-validate-chain" class="btn btn-secondary">
+                Validate Chain O(N·L)
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Mining Telemetry Bar -->
+          <div class="telemetry-bar">
+            <div class="tele-stat">
+              <span class="tele-label">Active Target</span>
+              <span class="tele-value mono" id="tele-target">00... (16² avg)</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Live Nonce Counter</span>
+              <span class="tele-value mono" id="tele-nonce">0</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Mining Time</span>
+              <span class="tele-value mono" id="tele-time">0.00 ms</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Chain Length</span>
+              <span class="tele-value mono" id="tele-blocks">1 Block</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Integrity Scan</span>
+              <span class="tele-value" id="tele-integrity">Valid (0 errors)</span>
+            </div>
+          </div>
+
+          <!-- Tamper Alert Banner (hidden when valid) -->
+          <div id="tamper-alert-banner" class="alert-banner" hidden role="alert">
+            <div class="alert-content">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <div>
+                <strong>Blockchain Compromised!</strong>
+                <span id="tamper-alert-detail">Hash mismatch detected during O(N·L) linear verification.</span>
+              </div>
+            </div>
+            <button type="button" id="btn-repair-all" class="btn btn-danger-outline btn-sm">
+              Re-mine Compromised Chain
+            </button>
+          </div>
+
+          <!-- Horizontal Chain of Mined Blocks -->
+          <div id="blockchain-ledger" class="chain-scroller" aria-label="Mined blocks ledger"></div>
+        </section>
+
+        <!-- Execution Console Log (Matches C++ terminal output for Viva) -->
+        <section class="card console-card" aria-labelledby="console-heading">
+          <div class="card-header">
+            <div>
+              <div class="card-eyebrow">Live Execution Trace</div>
+              <h2 id="console-heading">Algorithmic Pipeline Log</h2>
+            </div>
+            <button type="button" id="btn-clear-log" class="btn btn-secondary btn-sm">Clear Log</button>
+          </div>
+          <div id="pipeline-log" class="pipeline-log mono" role="log" aria-live="polite"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- TAB PANEL 2: Live DAA Empirical Benchmarks -->
+    <div id="panel-benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden="until-found">
+      <div class="panel-inner">
+
+        <section class="card" aria-labelledby="bench-hero-heading">
+          <div class="card-header wrap-header">
+            <div>
+              <div class="badge-row">
+                <span class="member-badge badge-m1">Member 1 • O(16^d)</span>
+                <span class="member-badge badge-m2">Member 2 • Θ(n log n) vs O(n²)</span>
+              </div>
+              <h2 id="bench-hero-heading">Live Browser Empirical Complexity Benchmark</h2>
+            </div>
+            <button type="button" id="btn-run-benchmarks" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Run Empirical Benchmarks
+            </button>
+          </div>
+          <p class="card-desc">
+            Executes real JavaScript timing measurements directly in your browser using <code>performance.now()</code> on the exact <code>customHash</code>, Proof-of-Work, Merge Sort, and Bubble Sort algorithms from <code>Blockchain_Simulation.cpp</code>.
+          </p>
+          <div id="bench-progress-status" class="bench-status" role="status">Click <strong>Run Empirical Benchmarks</strong> to measure real runtime behavior.</div>
+        </section>
+
+        <div class="grid-two-col">
+
+          <!-- Benchmark 1: Member 1 PoW Difficulty 1-4 -->
+          <section class="card card-accent-m1" aria-labelledby="bench-pow-heading">
+            <div class="card-header">
+              <div>
+                <span class="member-badge badge-m1">Member 1 • Unit I</span>
+                <h3 id="bench-pow-heading">Proof-of-Work Exponential Growth O(16^d)</h3>
+              </div>
+            </div>
+            <p class="card-desc">
+              Mines a benchmark block across Difficulty <code>1</code> to <code>4</code>. Each extra hex zero multiplies expected nonce attempts by <code>16×</code>.
+            </p>
+
+            <div id="pow-chart-box" class="chart-box" aria-label="Proof of Work execution chart">
+              <div class="empty-state">Run benchmarks to plot Difficulty 1–4 Nonce attempts and time (ms).</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="pow-bench-table">
+                <caption>Proof-of-Work empirical measurements across difficulty 1 to 4</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Target Prefix</th>
+                    <th scope="col">Expected 16^d</th>
+                    <th scope="col">Nonces Tried</th>
+                    <th scope="col">Time (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="pow-bench-tbody">
+                  <tr><td colspan="5" class="table-empty">No benchmark data yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Benchmark 2: Member 2 Merge Sort vs Bubble Sort -->
+          <section class="card card-accent-m2" aria-labelledby="bench-sort-heading">
+            <div class="card-header">
+              <div>
+                <span class="member-badge badge-m2">Member 2 • Unit II</span>
+                <h3 id="bench-sort-heading">Sorting 3,000 Transactions: Θ(n log n) vs O(n²)</h3>
+              </div>
+            </div>
+            <p class="card-desc">
+              Generates <code>3,000</code> randomized mempool transactions and compares Divide &amp; Conquer <strong>Merge Sort</strong> against quadratic <strong>Bubble Sort</strong>.
+            </p>
+
+            <div id="sort-chart-box" class="chart-box" aria-label="Merge Sort vs Bubble Sort execution chart">
+              <div class="empty-state">Run benchmarks to compare Merge Sort vs Bubble Sort on 3,000 transactions.</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="sort-bench-table">
+                <caption>Sorting 3,000 mempool transactions comparison</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Algorithm</th>
+                    <th scope="col">Complexity</th>
+                    <th scope="col">Dataset Size</th>
+                    <th scope="col">Time (ms)</th>
+                    <th scope="col">Speedup</th>
+                  </tr>
+                </thead>
+                <tbody id="sort-bench-tbody">
+                  <tr><td colspan="5" class="table-empty">No benchmark data yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 4-Member Algorithmic Reference Matrix -->
+        <section class="card" aria-labelledby="matrix-heading">
+          <div class="card-header">
+            <div>
+              <div class="card-eyebrow">Viva Reference</div>
+              <h3 id="matrix-heading">4-Member Syllabus &amp; Complexity Summary</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Team member division matching Blockchain_Simulation.cpp</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Member</th>
+                  <th scope="col">DAA Syllabus Unit</th>
+                  <th scope="col">Algorithm</th>
+                  <th scope="col">Time Complexity</th>
+                  <th scope="col">Role in Blockchain</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="member-badge badge-m1">Member 1</span></td>
+                  <td>Unit I: Asymptotic Complexity &amp; Hashing</td>
+                  <td>Custom Hash, PoW Mining, Chain Scan</td>
+                  <td><code class="complexity-badge">O(L) / O(16^d) / O(N·L)</code></td>
+                  <td>Produces 64-char hex hashes, mines valid nonces, detects tampering</td>
+                </tr>
+                <tr>
+                  <td><span class="member-badge badge-m2">Member 2</span></td>
+                  <td>Unit II: Divide &amp; Conquer</td>
+                  <td>Merge Sort</td>
+                  <td><code class="complexity-badge">Θ(n log n)</code></td>
+                  <td>Ranks pending mempool transactions by highest <code>Fee/KB</code></td>
+                </tr>
+                <tr>
+                  <td><span class="member-badge badge-m3">Member 3</span></td>
+                  <td>Unit IV: Greedy Strategy</td>
+                  <td>Fractional Knapsack</td>
+                  <td><code class="complexity-badge">O(n)</code> (after sort)</td>
+                  <td>Maximizes miner fee inside <code>100 KB</code> block with proportional split</td>
+                </tr>
+                <tr>
+                  <td><span class="member-badge badge-m4">Member 4</span></td>
+                  <td>Unit V: Network Flow</td>
+                  <td>Ford-Fulkerson (Edmonds-Karp BFS)</td>
+                  <td><code class="complexity-badge">O(V·E²)</code></td>
+                  <td>Verifies available liquidity capacity from Sender to Receiver</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>CS3212 Design &amp; Analysis of Algorithms • 4-Member Blockchain Simulator</span>
+      <span class="mono">Zero-dependency client-side simulation matching Blockchain_Simulation.cpp</span>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for Tampering a Block -->
+  <dialog id="tamper-dialog" closedby="any" aria-labelledby="tamper-dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <div>
+          <span class="member-badge badge-m1">Member 1 • Tamper Simulation</span>
+          <h1 id="tamper-dialog-title" class="dialog-title">Tamper Block #<span id="tamper-block-id-label">1</span></h1>
+        </div>
+        <button type="button" id="tamper-close-x" class="icon-close-btn" aria-label="Close tamper dialog">✕</button>
+      </div>
+      <p class="dialog-desc">
+        Modify the stored transaction payload of this mined block without re-mining its nonce. Running <strong>Validate Chain O(N·L)</strong> will detect the hash mismatch and broken link.
+      </p>
+      <form method="dialog" id="tamper-form">
+        <div class="field">
+          <label for="tamper-data-input">Modified Block Data</label>
+          <textarea id="tamper-data-input" name="fakeData" rows="3" required autofocus></textarea>
+        </div>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="btn btn-secondary" formnovalidate>Cancel</button>
+          <button type="submit" value="tamper" class="btn btn-danger">Inject Tampered Data</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
