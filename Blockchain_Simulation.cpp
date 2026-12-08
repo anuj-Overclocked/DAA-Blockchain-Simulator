@@ -50,7 +50,7 @@ struct Transaction {
    ----------------------------------------------------------------------------
    Syllabus Topic : Big-O, Theta Analysis, Empirical Time Measurement
    What This Does : Converts block data into a unique 64-character hex hash.
-   Viva Key Point : Runs in O(L) linear time where L = length of input string.
+   Key Point : Runs in O(L) linear time where L = length of input string.
    ============================================================================ */
 
 string customHash(const string &input) {
@@ -81,7 +81,7 @@ string customHash(const string &input) {
    ----------------------------------------------------------------------------
    Syllabus Topic : Divide & Conquer, Recurrence T(n) = 2T(n/2) + O(n)
    What This Does : Sorts all pending transactions from HIGHEST fee/KB to LOWEST.
-   Viva Key Point : Guaranteed Theta(n log n) worst-case time complexity.
+    Key Point : Guaranteed Theta(n log n) worst-case time complexity.
    ============================================================================ */
 
 // Step 1 (CONQUER): Merges two already-sorted halves into one sorted list -> O(n)
@@ -131,7 +131,7 @@ void mergeSortTransactions(vector<Transaction> &arr, int left, int right) {
    Syllabus Topic : Greedy Choice Property, Fractional Knapsack Problem
    What This Does : Packs highest-fee transactions into a 100 KB block limit.
                     If the last transaction is too big, it splits it partially!
-   Viva Key Point : Takes O(n log n) for sorting + O(n) for greedy selection.
+    Key Point : Takes O(n log n) for sorting + O(n) for greedy selection.
    ============================================================================ */
 
 // Holds the result after packing transactions into a block
@@ -203,7 +203,7 @@ PackedResult packBlockFractionalKnapsack(vector<Transaction> &sortedTxns, int ma
    Syllabus Topic : Flow Networks, Augmenting Paths (BFS), Max-Flow Min-Cut
    What This Does : Checks if the payment network has enough liquidity capacity
                     to send 'amount' BTC from Sender (s) to Receiver (t).
-   Viva Key Point : Uses BFS to find augmenting paths -> Time: O(V * E^2).
+   Key Point : Uses BFS to find augmenting paths -> Time: O(V * E^2).
    ============================================================================ */
 
 // Step 1: Breadth-First Search (BFS) finds an available path from source s to sink t
